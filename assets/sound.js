@@ -28,8 +28,8 @@
   // ------------------------------------------------------------------ the recordings
   // every file is peak-levelled to -3 dBTP; gain (dB) evens out how loud each one feels. text: [간결하게, 기본, 자세하게]
   const SFX = {
-    sparkle: { file: 'sfx/sparkle.mp3', gain: -9.7, text: ['반짝', '반짝이는 효과음', '반짝, 맑은 음이 흩어지며 반짝이는 소리'],
-      credit: ['Sparkling Star 01.wav', 'MATRIXXX_', 'CC0', 'https://freesound.org/people/MATRIXXX_/sounds/462095'] },
+    sparkle: { file: 'sfx/sparkle.mp3', gain: -7.1, text: ['반짝반짝', '반짝이는 종소리', '반짝반짝, 작은 종들이 차례로 높아지며 울리는 소리'],
+      credit: ['kellopuun taika ylös / Bell Tree Tinkle Up.mp3', 'avajoliec', 'CC0', 'https://freesound.org/people/avajoliec/sounds/693698'] },
     knock: { file: 'sfx/knock.mp3', gain: 0, text: ['똑똑똑', '문 두드리는 소리', '똑똑똑, 나무 문을 조심스럽게 세 번 두드리는 소리'],
       credit: ['Cautious Door Knocking 02.wav', 'MATRIXXX_', 'CC0', 'https://freesound.org/people/MATRIXXX_/sounds/519418'] },
     steps: { file: 'sfx/steps.mp3', gain: 0, text: ['저벅저벅', '걸어가는 구두 발소리', '저벅저벅, 단단한 길을 구두로 네 걸음 걷는 소리'],
