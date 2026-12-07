@@ -28,8 +28,10 @@
   // ------------------------------------------------------------------ the recordings
   // every file is peak-levelled to -3 dBTP; gain (dB) evens out how loud each one feels. text: [간결하게, 기본, 자세하게]
   const SFX = {
-    sparkle: { file: 'sfx/sparkle.mp3', gain: -7.1, text: ['반짝반짝', '반짝이는 종소리', '반짝반짝, 작은 종들이 차례로 높아지며 울리는 소리'],
-      credit: ['kellopuun taika ylös / Bell Tree Tinkle Up.mp3', 'avajoliec', 'CC0', 'https://freesound.org/people/avajoliec/sounds/693698'] },
+    // two recordings: a harp run up, raised a whole tone into slide 2's key (A major), capped by a crystal bell on its top note
+    sparkle: { file: 'sfx/sparkle.mp3', gain: -5.1, text: ['반짝반짝', '하프와 맑은 종소리', '하프 소리가 빠르게 높이 올라가다 맑은 종소리로 반짝 마무리되는 소리'],
+      credit: [['Harp harpo orchestral key glissando pitch up positive ui interface.wav', 'ryusa', 'CC BY 4.0', 'https://freesound.org/people/ryusa/sounds/531125', '하프'],
+        ['Crystal Twinkle', 'LaurenPonder', 'CC0', 'https://freesound.org/people/LaurenPonder/sounds/639429', '종소리']] },
     knock: { file: 'sfx/knock.mp3', gain: 0, text: ['똑똑똑', '문 두드리는 소리', '똑똑똑, 나무 문을 조심스럽게 세 번 두드리는 소리'],
       credit: ['Cautious Door Knocking 02.wav', 'MATRIXXX_', 'CC0', 'https://freesound.org/people/MATRIXXX_/sounds/519418'] },
     steps: { file: 'sfx/steps.mp3', gain: 0, text: ['저벅저벅', '걸어가는 구두 발소리', '저벅저벅, 단단한 길을 구두로 네 걸음 걷는 소리'],
@@ -55,41 +57,44 @@
   const SFX_FOR = { product: 'sparkle', why: 'knock', journey: 'steps', advice: 'paper', field: 'shutter', reflect: 'notify', survey: 'rise', demo: 'click', thanks: 'applause' };
 
   // music files are levelled to -20 LUFS. native: the file is a seamless loop; otherwise each pass keeps
-  // ringing for xf seconds past loopEnd while the next pass starts on the beat at loopStart
+  // ringing for xf seconds past loopEnd while the next pass starts on the beat at loopStart.
+  // captions name what each recording holds, from the uploader's description and tags and from measurement
+  // (key and mode, tempo, share of drum/clap hits): ov/facts.json, ov/tags.json
   const TRACKS = {
     // loopStart skips the near-silent lead the source preview carries, so the loop does not stutter
     calm: { file: 'bgm/calm.mp3', native: true, loopStart: 0.076, loopEnd: 48.013,
-      text: ['피아노', '잔잔한 피아노 연주', '부드럽고 따뜻한 피아노 연주, 느린 박자'],
+      text: ['잔잔한 피아노', '느린 박자의 부드러운 피아노 연주', '피아노 한 대가 느린 박자로 부드러운 선율을 이어 가는 잔잔하고 따뜻한 연주'],
       credit: ['Soft Piano Loop #2', 'ispeakwaves', 'CC BY 4.0', 'https://freesound.org/people/ispeakwaves/sounds/384935'] },
-    box: { file: 'bgm/box.mp3', loopStart: 1.324, loopEnd: 41.747, xf: 2.0,
-      text: ['오르골', '오르골 자장가', '오르골로 연주하는 잔잔한 자장가'],
-      credit: ['Music Box Lullaby Clip', 'AudioBitsAndBytes', 'CC0', 'https://freesound.org/people/AudioBitsAndBytes/sounds/163644'] },
+    // slide 2 had a music box lullaby in C# minor that read as gloomy; nylon guitar, claps and Latin percussion in A major
+    happy: { file: 'bgm/happy.mp3', loopStart: 0.303, loopEnd: 34.956, xf: 1.5,
+      text: ['경쾌한 기타', '기타와 손뼉이 어우러진 경쾌한 연주', '나일론 기타가 밝은 선율을 튕기고 손뼉과 라틴 타악기가 신나는 박자를 더하는 연주'],
+      credit: ['Happy Strings.wav', 'Bigvegie', 'CC0', 'https://freesound.org/people/Bigvegie/sounds/683104'] },
     keys: { file: 'bgm/keys.mp3', loopStart: 0.461, loopEnd: 19.623, xf: 2.5,
-      text: ['기타와 건반', '통기타와 건반 연주', '통기타와 건반이 함께 어우러지는 연주'],
+      text: ['통기타와 건반', '통기타에 건반을 얹은 편안한 연주', '되풀이되는 통기타 반주 위로 건반이 느긋한 선율을 얹는 평화롭고 여유로운 연주'],
       credit: ['Acoustic Guitar and Keys - Plains Soundtrack', 'tyballer92', 'CC0', 'https://freesound.org/people/tyballer92/sounds/449812'] },
     walk: { file: 'bgm/walk.mp3', loopStart: 0.37, loopEnd: 43.837, xf: 1.2,
-      text: ['우쿨렐레', '경쾌한 우쿨렐레 연주', '통통 튀는 우쿨렐레 화음 연주, 걷는 듯한 박자'],
+      text: ['우쿨렐레', '통통 튀는 우쿨렐레 화음 연주', '우쿨렐레 한 대가 밝은 화음을 차례로 짚어 가는 소박하고 가벼운 연주, 걷는 듯한 빠르기'],
       credit: ['Ukulele short chorded melody', 'el_boss', 'CC0', 'https://freesound.org/people/el_boss/sounds/643566'] },
     lofi: { file: 'bgm/lofi.mp3', loopStart: 1.068, loopEnd: 25.269, xf: 1.2,
-      text: ['로파이 기타', '로파이 기타 연주', '빈티지한 질감의 로파이 기타 연주, 일정한 박자'],
+      text: ['로파이 기타', '차분한 로파이 기타 연주', '빈티지한 질감의 기타가 짧은 단조 선율을 되풀이하는 차분하고 편안한 로파이 연주'],
       credit: ['Lofi Guitar Loop EM 119 BPM(3).wav', 'holizna', 'CC0', 'https://freesound.org/people/holizna/sounds/629150'] },
     // the file's first 20 ms are the source preview's silent lead and attack ramp
     jazz: { file: 'bgm/jazz.mp3', native: true, loopStart: 0.02, loopEnd: 33.103,
-      text: ['재즈', '부드러운 재즈 연주', '부드럽게 흐르는 스무드 재즈 연주'],
+      text: ['스무드 재즈', '기타와 베이스의 부드러운 재즈 연주', '재즈 기타 선율에 콘트라베이스와 브러시 드럼이 가볍게 스윙 리듬을 맞추는 스무드 재즈'],
       credit: ['Jazzy Vibes #36 - Loop - Smooth Jazz', 'Tri-Tachyon', 'CC BY 4.0', 'https://freesound.org/people/Tri-Tachyon/sounds/466478'] },
     bright: { file: 'bgm/bright.mp3', native: true, loopStart: 0.027, loopEnd: 57.633,
-      text: ['신나는 연주', '밝고 신나는 연주', '밝고 신나는 연주, 빠르고 힘찬 박자'],
+      text: ['신나는 연주', '빠른 박자의 밝고 신나는 연주', '힘찬 리듬이 빠른 박자로 이끌어 가는 밝고 신나는 연주, 기운이 넘치는 분위기'],
       credit: ['Upbeat loop', 'mistermender', 'CC0', 'https://freesound.org/people/mistermender/sounds/512340'] },
     lift: { file: 'bgm/lift.mp3', loopStart: 0.07, loopEnd: 48.065, xf: 1.5,
-      text: ['희망찬 연주', '희망찬 앰비언트 연주', '공간을 넓게 채우는 앰비언트 음악, 희망차게 올라가는 분위기'],
+      text: ['희망찬 앰비언트', '드럼 박자가 이어지는 희망찬 앰비언트 음악', '넓게 퍼지는 신시사이저 위로 일정한 드럼 박자가 이어지며 희망차게 올라가는 앰비언트 음악'],
       credit: ['Overlook (uplifting ambient loop)', 'SondreDrakensson', 'CC0', 'https://freesound.org/people/SondreDrakensson/sounds/506495'] },
     warm: { file: 'bgm/warm.mp3', loopStart: 0.666, loopEnd: 52.635, xf: 3.0,
-      text: ['피아노와 현악', '피아노와 현악기의 잔잔한 연주', '피아노와 현악기가 함께하는 차분하고 따뜻한 연주'],
+      text: ['피아노와 현악', '피아노와 현악기의 서정적인 연주', '피아노 선율에 현악기가 부드럽게 겹쳐지는 서정적이고 차분한 클래식풍 연주'],
       credit: ['Prélude', 'Ehma', 'CC BY 3.0', 'https://www.jamendo.com/track/1687390'] },
   };
   const STOP_TEXT = ['음악 멈춤', '음악이 잦아들며 멈춤', '음악이 서서히 잦아들다 멈춤'];
   // every slide has its own tune, in talk order; the demo has its own sound, so the music steps aside there
-  const SECTION = { cover: 'calm', product: 'box', why: 'keys', journey: 'walk', advice: 'lofi', field: 'jazz', reflect: 'bright', survey: 'lift', demo: null, thanks: 'warm' };
+  const SECTION = { cover: 'calm', product: 'happy', why: 'keys', journey: 'walk', advice: 'lofi', field: 'jazz', reflect: 'bright', survey: 'lift', demo: null, thanks: 'warm' };
   const ORDER = Object.keys(SECTION);
   const SFX_BUS = -3, BGM_BUS = -13;   // effects stand about 12 dB above the music bed
 
@@ -286,11 +291,13 @@
     line.wait = setTimeout(() => {
       clearTimeout(line.timer);
       line.src = src;
-      line.el.lastChild.textContent = text(line);
+      const t = text(line);
+      line.el.lastChild.textContent = t;
       line.el.classList.remove('on', 'leave');
       void line.el.offsetWidth;            // restart the arrival so every new caption is noticed
       line.el.classList.add('on');
-      line.timer = setTimeout(() => hide(line), ms);
+      // a long, detailed caption stays up long enough to be read (about 12 characters a second)
+      line.timer = setTimeout(() => hide(line), Math.max(ms, 1000 + t.length * 85));
     }, delay || 0);
   }
   const showTune = () => { if (musicName) show(lines.music, TRACKS[musicName].text, 3200, 250); };
@@ -336,7 +343,8 @@
   // ------------------------------------------------------------------ credits panel (CC BY asks for the credit to travel with the sound)
   const panel = document.createElement('aside');
   panel.className = 'credits'; panel.id = 'credits'; panel.hidden = true; panel.setAttribute('aria-label', '음원 출처');
-  const row = (kind, [title, who, lic, url]) => {
+  const row = (kind, [title, who, lic, url, part]) => {
+    if (part) kind += ' (' + part + ')';
     const licUrl = lic === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/'
       : 'https://creativecommons.org/licenses/by/' + lic.split(' ')[2] + '/';
     const a = document.createElement('li');
@@ -347,8 +355,10 @@
   };
   panel.innerHTML = '<h2>음원 출처</h2><p>Freesound와 Jamendo에 CC0·CC BY로 공개된 녹음입니다. 발표에 맞게 길이를 자르고 음량을 맞췄습니다.</p><ul></ul>';
   const ul = panel.querySelector('ul');
-  Object.keys(TRACKS).forEach(k => ul.append(row('음악 · ' + TRACKS[k].text[0], TRACKS[k].credit)));
-  Object.keys(SFX).forEach(k => ul.append(row('효과음 · ' + SFX[k].text[0], SFX[k].credit)));
+  // an effect layered from two recordings carries a list of credits, one row each
+  const credits = c => Array.isArray(c[0]) ? c : [c];
+  Object.keys(TRACKS).forEach(k => credits(TRACKS[k].credit).forEach(c => ul.append(row('음악 · ' + TRACKS[k].text[0], c))));
+  Object.keys(SFX).forEach(k => credits(SFX[k].credit).forEach(c => ul.append(row('효과음 · ' + SFX[k].text[0], c))));
   panel.addEventListener('click', e => e.stopPropagation());
   document.body.append(panel);
 
