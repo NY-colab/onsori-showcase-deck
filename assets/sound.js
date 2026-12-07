@@ -1,10 +1,10 @@
-/* 온소리 자막 in YouTube 성과공유회 웹 발표: 장면별 전환 효과음, 구간별 배경음악, 소리 자막.
+/* 온소리 자막 in YouTube 성과공유회 웹 발표: 장면별 전환 효과음, 장마다 다른 배경음악, 소리 자막.
    All sounds are real recordings released under CC0 or CC BY (Freesound, Jamendo, found through Openverse),
    trimmed and levelled for this deck; their credits are listed in the 출처 panel and in assets/credits.txt.
    The captions follow the product's own rules:
    - music and sound effects are separate, labelled lines; music sits above effects
    - 가치봄 marks: effects in ♪ … ♪, music in ♬ … ♬
-   - the same music continuing is shown as ♬♬
+   - the same music continuing is shown as ♬♬ (here: when a slide's tune comes round again)
    - three depths of information: 간결하게 · 기본 · 자세하게 (keys 1 · 2 · 3)
    - each kind can be switched on and off (Alt+2 effects, Alt+3 music, as in the extension)
    - the captions can be dragged anywhere; double-click puts them back */
@@ -32,8 +32,8 @@
       credit: ['Sparkling Star 01.wav', 'MATRIXXX_', 'CC0', 'https://freesound.org/people/MATRIXXX_/sounds/462095'] },
     knock: { file: 'sfx/knock.mp3', gain: 0, text: ['똑똑똑', '문 두드리는 소리', '똑똑똑, 나무 문을 조심스럽게 세 번 두드리는 소리'],
       credit: ['Cautious Door Knocking 02.wav', 'MATRIXXX_', 'CC0', 'https://freesound.org/people/MATRIXXX_/sounds/519418'] },
-    steps: { file: 'sfx/steps.mp3', gain: 0, text: ['저벅저벅', '걸어가는 발소리', '저벅저벅, 네 걸음 걸어가는 발소리'],
-      credit: ['Footsteps Walking', 'deleted_user_7146007', 'CC0', 'https://freesound.org/people/deleted_user_7146007/sounds/383660'] },
+    steps: { file: 'sfx/steps.mp3', gain: 0, text: ['저벅저벅', '걸어가는 구두 발소리', '저벅저벅, 단단한 길을 구두로 네 걸음 걷는 소리'],
+      credit: ['footsteps shoes walk road asphalt hard.flac', 'kyles', 'CC0', 'https://freesound.org/people/kyles/sounds/637556'] },
     paper: { file: 'sfx/paper.mp3', gain: 0, text: ['사락', '종이 넘기는 소리', '사락, 책장을 한 장 넘기는 소리'],
       credit: ['Page_Turn_24.wav', 'Koops', 'CC BY 4.0', 'https://freesound.org/people/Koops/sounds/20258'] },
     shutter: { file: 'sfx/shutter.mp3', gain: 0, text: ['찰칵', '카메라 셔터 소리', '찰칵, 필름 카메라 셔터가 한 번 열렸다 닫히는 소리'],
@@ -61,41 +61,84 @@
     calm: { file: 'bgm/calm.mp3', native: true, loopStart: 0.076, loopEnd: 48.013,
       text: ['피아노', '잔잔한 피아노 연주', '부드럽고 따뜻한 피아노 연주, 느린 박자'],
       credit: ['Soft Piano Loop #2', 'ispeakwaves', 'CC BY 4.0', 'https://freesound.org/people/ispeakwaves/sounds/384935'] },
+    box: { file: 'bgm/box.mp3', loopStart: 1.324, loopEnd: 41.747, xf: 2.0,
+      text: ['오르골', '오르골 자장가', '오르골로 연주하는 잔잔한 자장가'],
+      credit: ['Music Box Lullaby Clip', 'AudioBitsAndBytes', 'CC0', 'https://freesound.org/people/AudioBitsAndBytes/sounds/163644'] },
+    keys: { file: 'bgm/keys.mp3', loopStart: 0.461, loopEnd: 19.623, xf: 2.5,
+      text: ['기타와 건반', '통기타와 건반 연주', '통기타와 건반이 함께 어우러지는 연주'],
+      credit: ['Acoustic Guitar and Keys - Plains Soundtrack', 'tyballer92', 'CC0', 'https://freesound.org/people/tyballer92/sounds/449812'] },
     walk: { file: 'bgm/walk.mp3', loopStart: 0.37, loopEnd: 43.837, xf: 1.2,
       text: ['우쿨렐레', '경쾌한 우쿨렐레 연주', '통통 튀는 우쿨렐레 화음 연주, 걷는 듯한 박자'],
       credit: ['Ukulele short chorded melody', 'el_boss', 'CC0', 'https://freesound.org/people/el_boss/sounds/643566'] },
+    lofi: { file: 'bgm/lofi.mp3', loopStart: 1.068, loopEnd: 25.269, xf: 1.2,
+      text: ['로파이 기타', '로파이 기타 연주', '빈티지한 질감의 로파이 기타 연주, 일정한 박자'],
+      credit: ['Lofi Guitar Loop EM 119 BPM(3).wav', 'holizna', 'CC0', 'https://freesound.org/people/holizna/sounds/629150'] },
+    // the file's first 20 ms are the source preview's silent lead and attack ramp
+    jazz: { file: 'bgm/jazz.mp3', native: true, loopStart: 0.02, loopEnd: 33.103,
+      text: ['재즈', '부드러운 재즈 연주', '부드럽게 흐르는 스무드 재즈 연주'],
+      credit: ['Jazzy Vibes #36 - Loop - Smooth Jazz', 'Tri-Tachyon', 'CC BY 4.0', 'https://freesound.org/people/Tri-Tachyon/sounds/466478'] },
     bright: { file: 'bgm/bright.mp3', native: true, loopStart: 0.027, loopEnd: 57.633,
       text: ['신나는 연주', '밝고 신나는 연주', '밝고 신나는 연주, 빠르고 힘찬 박자'],
       credit: ['Upbeat loop', 'mistermender', 'CC0', 'https://freesound.org/people/mistermender/sounds/512340'] },
-    warm: { file: 'bgm/warm.mp3', loopStart: 0.666, loopEnd: 52.609, xf: 3.0,
+    lift: { file: 'bgm/lift.mp3', loopStart: 0.07, loopEnd: 48.065, xf: 1.5,
+      text: ['희망찬 연주', '희망찬 앰비언트 연주', '공간을 넓게 채우는 앰비언트 음악, 희망차게 올라가는 분위기'],
+      credit: ['Overlook (uplifting ambient loop)', 'SondreDrakensson', 'CC0', 'https://freesound.org/people/SondreDrakensson/sounds/506495'] },
+    warm: { file: 'bgm/warm.mp3', loopStart: 0.666, loopEnd: 52.635, xf: 3.0,
       text: ['피아노와 현악', '피아노와 현악기의 잔잔한 연주', '피아노와 현악기가 함께하는 차분하고 따뜻한 연주'],
       credit: ['Prélude', 'Ehma', 'CC BY 3.0', 'https://www.jamendo.com/track/1687390'] },
   };
   const STOP_TEXT = ['음악 멈춤', '음악이 잦아들며 멈춤', '음악이 서서히 잦아들다 멈춤'];
-  // the demo has its own sound, so the music steps aside there
-  const SECTION = { cover: 'calm', product: 'calm', why: 'calm', journey: 'walk', advice: 'walk', field: 'walk', reflect: 'bright', survey: 'bright', demo: null, thanks: 'warm' };
+  // every slide has its own tune, in talk order; the demo has its own sound, so the music steps aside there
+  const SECTION = { cover: 'calm', product: 'box', why: 'keys', journey: 'walk', advice: 'lofi', field: 'jazz', reflect: 'bright', survey: 'lift', demo: null, thanks: 'warm' };
+  const ORDER = Object.keys(SECTION);
   const SFX_BUS = -3, BGM_BUS = -13;   // effects stand about 12 dB above the music bed
 
   // ------------------------------------------------------------------ loading: fetched after the page has loaded, decoded without
-  // waiting for a press (an OfflineAudioContext decodes without the autoplay rule); effects first, then music in talk order
-  const bufs = {};
-  let decoder = null;
+  // waiting for a press (an OfflineAudioContext decodes without the autoplay rule); effects first, then music in talk order.
+  // Music stays compressed until it is near: only the tunes of this slide and the slides on either side are decoded
+  // (a decoded minute of stereo takes about 20 MB), and tunes left behind are let go.
+  const bufs = {}, packed = {}, decoding = {};
+  let decoder = null, lastId = null, musicName = null;
   function decode(ab) {
     const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     decoder = decoder || new OAC(2, 1, 44100);
     return new Promise((res, rej) => { const p = decoder.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); });
   }
+  const fetchFile = file => fetch(BASE + file).then(r => { if (!r.ok) throw new Error(file + ' ' + r.status); return r.arrayBuffer(); });
   function loadOne(key, file) {
-    return fetch(BASE + file).then(r => { if (!r.ok) throw new Error(file + ' ' + r.status); return r.arrayBuffer(); })
-      .then(decode).then(b => { bufs[key] = b; return b; }).catch(() => null);   // a missing file only means that sound stays silent
+    return fetchFile(file).then(decode).then(b => { bufs[key] = b; return b; }).catch(() => null);   // a missing file only means that sound stays silent
+  }
+  function decodeTrack(k) {
+    if (bufs['bgm:' + k]) return Promise.resolve(bufs['bgm:' + k]);
+    if (!packed[k]) return Promise.resolve(null);
+    // decoding hands the bytes over, so decode a copy and keep the file for later visits
+    return decoding[k] || (decoding[k] = decode(packed[k].slice(0)).then(b => { delete decoding[k]; bufs['bgm:' + k] = b; return b; },
+      () => { delete decoding[k]; return null; }));
+  }
+  function nearby(id) {
+    const i = Math.max(0, ORDER.indexOf(id)), keep = new Set();
+    [i, i + 1, i - 1].forEach(j => { const t = SECTION[ORDER[j]]; if (t) keep.add(t); });   // this slide first, then the next
+    if (musicName) keep.add(musicName);
+    return keep;
+  }
+  let decodeChain = Promise.resolve();
+  function want(id) {
+    const keep = nearby(id);
+    Object.keys(TRACKS).forEach(k => { if (!keep.has(k)) delete bufs['bgm:' + k]; });   // a fading track keeps its own reference
+    decodeChain = decodeChain.then(() => [...keep].reduce((p, k) => p.then(() => decodeTrack(k)), Promise.resolve()));
+    return decodeChain;
   }
   let readyP = null;
   function loadAll() {
     if (readyP) return readyP;
     const fx = Object.keys(SFX).map(k => loadOne('sfx:' + k, SFX[k].file));
-    readyP = Promise.all(fx).then(() => ['calm', 'walk', 'bright', 'warm'].reduce((p, k) => p.then(() => loadOne('bgm:' + k, TRACKS[k].file)), Promise.resolve()));
+    const tunes = [...new Set(ORDER.map(id => SECTION[id]).filter(Boolean))];
+    readyP = Promise.all(fx).then(() => tunes.reduce((p, k) => p.then(() => fetchFile(TRACKS[k].file)
+      .then(ab => { packed[k] = ab; if (nearby(lastId).has(k)) return want(lastId); }, () => null)), Promise.resolve()));
     return readyP;
   }
+  // tests and the listen-through render need every tune at once
+  const decodeAll = () => loadAll().then(() => Promise.all(Object.keys(TRACKS).map(decodeTrack)));
   if (document.readyState === 'complete') setTimeout(loadAll, 300); else addEventListener('load', () => setTimeout(loadAll, 300));
 
   // ------------------------------------------------------------------ playback
@@ -115,23 +158,36 @@
     s.connect(a); a.connect(g.sfx); s.start(t);
     return b.duration;
   }
+  // fades run evenly in decibels between full level and -40 dB (inaudible under the bed's -33 LUFS), so the music
+  // eases in and out instead of dropping most of its level in the first instant
+  const FADE_IN = 1.2, FLOOR = 0.01;
+  function fadeIn(tr, t) {
+    const p = tr.gain.gain;
+    p.cancelScheduledValues(0); p.setValueAtTime(FLOOR, t); p.exponentialRampToValueAtTime(1, t + FADE_IN);
+    tr.fade = [t, t + FADE_IN];
+  }
+  // the track's own gain at time t, worked out from its fade-in (the AudioParam cannot be asked about a future time)
+  function gainAt(tr, t) {
+    const [a, b] = tr.fade;
+    return t <= a ? FLOOR : t >= b ? 1 : FLOOR * Math.pow(1 / FLOOR, (t - a) / (b - a));
+  }
   function startTrack(g, name, t0) {
     const gain = g.c.createGain();
     gain.gain.value = 0;
-    gain.gain.setValueAtTime(0.0001, t0);
-    gain.gain.exponentialRampToValueAtTime(1, t0 + 1.2);
     gain.connect(g.bgm);
-    return { name, def: TRACKS[name], gain, next: t0, offset: TRACKS[name].loopStart, sources: [], stopped: false, started: false };
+    const tr = { name, def: TRACKS[name], gain, next: t0, offset: TRACKS[name].loopStart, sources: [], stopped: false, started: false };
+    fadeIn(tr, t0);
+    return tr;
   }
   function scheduleUntil(g, tr, until) {
     const d = tr.def, b = bufs['bgm:' + tr.name];
     if (!b || tr.stopped) return false;
     const c = g.c;
-    if (!tr.started && tr.next < c.currentTime) {   // the file arrived after the section began: fade in from here
+    if (!tr.started && tr.next < c.currentTime) {   // the file arrived after the slide began: fade in from here
       tr.next = c.currentTime + 0.05;
-      const p = tr.gain.gain;
-      p.cancelScheduledValues(0); p.setValueAtTime(0.0001, tr.next); p.exponentialRampToValueAtTime(1, tr.next + 1.2);
+      fadeIn(tr, tr.next);
     }
+    if (!tr.started) tr.wrapAt = tr.next + d.loopEnd - d.loopStart;   // when the tune first comes round again
     if (d.native) {
       if (tr.started) return true;
       const s = c.createBufferSource();
@@ -153,16 +209,21 @@
     }
     return true;
   }
+  // an explicit starting point is needed: once the fade-in has ended there is no event at t, and a ramp added then
+  // would run from the fade-in's end (seconds ago), so the music would drop out at once instead of fading
   function fadeOutAt(tr, t, fade) {
     tr.stopped = true;
     const p = tr.gain.gain;
-    if (p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(t); else { p.cancelScheduledValues(t); p.setValueAtTime(p.value || 1, t); }
-    p.exponentialRampToValueAtTime(0.0001, t + fade);
-    tr.sources.forEach(s => { try { s.stop(t + fade + 0.05); } catch (e) { /* already stopping */ } });
+    const v = gainAt(tr, t);
+    p.cancelScheduledValues(t);
+    p.setValueAtTime(v, t);
+    p.exponentialRampToValueAtTime(Math.min(FLOOR, v), t + fade);
+    p.linearRampToValueAtTime(0, t + fade + 0.05);
+    tr.sources.forEach(s => { try { s.stop(t + fade + 0.1); } catch (e) { /* already stopping */ } });
   }
 
   // ------------------------------------------------------------------ live engine
-  let g = null, track = null, musicName = null, lastId = null, lastSfx = null;
+  let g = null, track = null, lastSfx = null;
   function audio() {
     if (!g) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -179,6 +240,8 @@
     const was = track.started;
     scheduleUntil(g, track, g.c.currentTime + 1.5);
     if (!was && track.started && track.onStart) { track.onStart(); track.onStart = null; }
+    // the slide has outlasted one pass of its tune: the same music goes on, shown the product's way
+    if (track.started && !track.wrapped && g.c.currentTime >= track.wrapAt) { track.wrapped = true; show(lines.music, 'cont', 1500); }
   }
   // returns 'new' | 'same' | 'stop' | null; 'new' fires onStart once the music really sounds
   function setMusic(name, onStart) {
@@ -189,7 +252,8 @@
     const now = a.c.currentTime, prev = musicName;
     if (track) { fadeOutAt(track, now, name ? 1.0 : 2.2); track = null; }
     musicName = name;
-    if (name) { track = startTrack(a, name, now + (prev ? 0.5 : 0.05)); track.onStart = onStart; pump(); return 'new'; }
+    // the next tune comes in while the last one is still easing out, under the slide's effect
+    if (name) { track = startTrack(a, name, now + (prev ? 0.3 : 0.05)); track.onStart = onStart; pump(); return 'new'; }
     return prev ? 'stop' : null;
   }
 
@@ -357,6 +421,7 @@
   // ------------------------------------------------------------------ called by the deck on every slide change
   function slide(id, prevId, user, back) {
     lastId = id;
+    want(id);
     if (!user) return;                    // page load or a link: stay quiet until someone presses something
     const a = audio();
     const m = setMusic(id in SECTION ? SECTION[id] : null, showTune);
@@ -369,5 +434,5 @@
     }
   }
 
-  window.DeckSound = { slide, test: { makeGraph, playSfx, startTrack, scheduleUntil, fadeOutAt, loadAll, bufs, SFX, SFX_FOR, TRACKS, SECTION, STOP_TEXT, state } };
+  window.DeckSound = { slide, test: { makeGraph, playSfx, startTrack, scheduleUntil, fadeOutAt, loadAll, decodeAll, want, bufs, packed, SFX, SFX_FOR, TRACKS, SECTION, STOP_TEXT, state } };
 })();
